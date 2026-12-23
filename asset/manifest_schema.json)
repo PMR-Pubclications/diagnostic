@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TFML Frame Manifest Record",
+  "type": "object",
+  "required": ["ts_utc", "iface", "src_ip", "dst_ip", "protocol", "event_type", "frame_sha256"],
+  "properties": {
+    "ts_utc": { "type": "string" },
+    "iface": { "type": "string" },
+    "src_ip": { "type": "string" },
+    "src_port": { "type": ["integer", "null"] },
+    "dst_ip": { "type": "string" },
+    "dst_port": { "type": ["integer", "null"] },
+    "protocol": { "type": "string" },
+    "event_type": { "type": "string" },
+    "repeat_count": { "type": "integer", "minimum": 1 },
+    "frame_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+  }
+}

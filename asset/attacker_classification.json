@@ -1,0 +1,51 @@
+{
+  "classification": {
+    "primary_label": "AGGRESSIVE_INTERNET_INFRASTRUCTURE_ATTACKER",
+    "threat_tier": "HIGH",
+    "scope": "NETWORK_INFRASTRUCTURE",
+    "intent_assessment": "HOSTILE_ADVERSARIAL"
+  },
+  "attribution_and_evidence": {
+    "source_target_tuple": {
+      "src_ip": "<from network_evidence.src_ip>",
+      "src_port": "<from network_evidence.src_port>",
+      "dst_ip": "<from network_evidence.dst_ip>",
+      "dst_port": "<from network_evidence.dst_port>",
+      "protocol": "<from network_evidence.protocol>"
+    },
+    "observed_window_utc": {
+      "start": "<from network_evidence.observed_window_utc.start>",
+      "end": "<from network_evidence.observed_window_utc.end>"
+    },
+    "behavior_categories": [
+      "MALFORMED_OR_STATE_VIOLATION",
+      "UNAUTH_CONTROL_PLANE_PROBE",
+      "REPLAY_ATTEMPT",
+      "BRUTE_FORCE_OR_SCAN_FLOOD"
+    ],
+    "integrity_anchors": {
+      "pcap_sha256": "<from network_evidence.pcap_sha256>",
+      "audit_chain_tail_sha256": "<from network_evidence.audit_chain_tail_sha256>",
+      "bundle_sha256": "<from chain_of_custody.bundle_sha256>"
+    }
+  },
+  "isp_billing_cross_reference": {
+    "provider_name": "<from provider_corroboration.provider_name>",
+    "asn": "<from provider_corroboration.asn>",
+    "account_id": "<from provider_corroboration.billing_entity.account_id>",
+    "bill_payer_name": "<from provider_corroboration.billing_entity.subscriber_name>",
+    "last_known_billing_address": "<from provider_corroboration.billing_entity.billing_address>",
+    "account_status": "<from provider_corroboration.billing_entity.account_status>",
+    "lease_or_cgnat_match": "<from provider_corroboration.lease_or_cgnat_match>",
+    "cpe_hardware_ref": {
+      "cpe_type": "<from provider_corroboration.cpe_hardware.cpe_type>",
+      "mac_address": "<from provider_corroboration.cpe_hardware.mac_address>",
+      "serial_or_ont_id": "<from provider_corroboration.cpe_hardware.serial_or_ont_id>"
+    }
+  },
+  "corroboration_status": {
+    "provider_records_status": "<from provider_corroboration.records_status>",
+    "legal_authority_ref": "<from provider_corroboration.legal_authority_ref>",
+    "note": "Cross-reference binds observed network telemetry to ISP account holder and last known billing address from provider_corroboration; verify lease/CGNAT overlap and CPE serials separately before charging."
+  }
+}

@@ -1,0 +1,8 @@
+[diag-auth]
+enabled = true
+port = 22,443
+filter = sshd
+maxretry = 3
+findtime = 600
+bantime = 86400
+banaction = nftables-multiport

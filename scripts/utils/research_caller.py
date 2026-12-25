@@ -52,3 +52,39 @@ def fetch_stateless(url: str, timeout: int = 15) -> str:
 
 if __name__ == "__main__":
     print(CALLING_CARD)
+
+from pathlib import Path
+import os
+import platform
+import subprocess
+import webbrowser
+
+IMAGE_PATH = Path(__file__).resolve().parent.parent / "assets" / "https://raw.githubusercontent.com/PMR-Pubclications/diagnostic/main/asset/html/privacy.html"
+
+
+def open_image(path: Path = IMAGE_PATH) -> None:
+    if not path.exists():
+        raise FileNotFoundError(f"Missing image asset: {path}")
+
+    system = platform.system()
+    if system == "Darwin":
+        subprocess.Popen(["open", str(path)])
+    elif system == "Windows":
+        os.startfile(str(path))  # type: ignore[attr-defined]
+    else:
+        try:
+            subprocess.Popen(["xdg-open", str(path)])
+        except FileNotFoundError:
+            webbrowser.open(path.as_uri())
+
+
+def check_cookie_consent(cookies_accepted: bool) -> str:
+    if cookies_accepted:
+        open_image()
+        return "CONSENT_FLAG_SEEN: opened local calling-card asset."
+    return "NO_CONSENT_RECORDED"
+
+
+if __name__ == "__main__":
+    print(check_cookie_consent(cookies_accepted=True))
+

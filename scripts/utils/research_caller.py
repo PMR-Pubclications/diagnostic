@@ -1,9 +1,26 @@
+ * IMAGE_PATH embeds a full URL inside Path / ...:
+   Path(__file__).resolve().parent.parent / "assets" / "[https://raw.githubusercontent.com/PMR-Pubclications/diagnostic/main/asset/html/privacy.html](https://raw.githubusercontent.com/PMR-Pubclications/diagnostic/main/asset/html/privacy.html)"
+   On POSIX/Windows paths, Path treats https://... as a local path segment (and on Windows https: / // breaks path resolution), so path.exists() will fail with FileNotFoundError. A remote URL cannot be checked with Path.exists() or passed to open / os.startfile.
+ * Duplicate if __name__ == "__main__": blocks: Both halves define __main__, so running the file prints CALLING_CARD and then immediately runs check_cookie_consent(cookies_accepted=True).
+ * Unused fetch_stateless & cookie-jar mismatch: fetch_stateless isn't called anywhere, and build_calling_card_headers() manually sets a Cookie header alongside HTTPCookieProcessor, which can conflict with redirect/cookie handling.
+ * Target is an HTML page, not an image: privacy.html is HTML, so open_image / check_cookie_consent naming is misleading if you actually want to open the URL in a browser.
+Minimal Fix (Local File vs. Remote URL)
+ * If you want to open the remote URL directly in the browser (no local exists() check): pass the URL string to webbrowser.open(...).
+ * If you want to open a local file after downloading it: fetch to a real local Path first, then open that file.
 import base64
+import os
+import platform
+import subprocess
 import urllib.request
+import webbrowser
 from http.cookiejar import CookieJar
+from pathlib import Path
 from urllib.parse import quote
 
 MESSAGE = "Go fuck yourself. My privacy is sacred."
+PRIVACY_URL = (
+    "https://raw.githubusercontent.com/PMR-Pubclications/diagnostic/main/asset/html/privacy.html"
+)
 
 CALLING_CARD = r"""
         .---.
@@ -50,21 +67,14 @@ def fetch_stateless(url: str, timeout: int = 15) -> str:
         return resp.read().decode("utf-8", errors="replace")
 
 
-if __name__ == "__main__":
-    print(CALLING_CARD)
+def open_target(target: str | Path) -> None:
+    if isinstance(target, str) and target.startswith(("http://", "https://")):
+        webbrowser.open(target)
+        return
 
-from pathlib import Path
-import os
-import platform
-import subprocess
-import webbrowser
-
-IMAGE_PATH = Path(__file__).resolve().parent.parent / "assets" / "https://raw.githubusercontent.com/PMR-Pubclications/diagnostic/main/asset/html/privacy.html"
-
-
-def open_image(path: Path = IMAGE_PATH) -> None:
+    path = Path(target)
     if not path.exists():
-        raise FileNotFoundError(f"Missing image asset: {path}")
+        raise FileNotFoundError(f"Missing local asset: {path}")
 
     system = platform.system()
     if system == "Darwin":
@@ -78,13 +88,14 @@ def open_image(path: Path = IMAGE_PATH) -> None:
             webbrowser.open(path.as_uri())
 
 
-def check_cookie_consent(cookies_accepted: bool) -> str:
+def check_cookie_consent(cookies_accepted: bool, target: str | Path = PRIVACY_URL) -> str:
     if cookies_accepted:
-        open_image()
-        return "CONSENT_FLAG_SEEN: opened local calling-card asset."
+        open_target(target)
+        return f"CONSENT_FLAG_SEEN: opened {target}"
     return "NO_CONSENT_RECORDED"
 
 
 if __name__ == "__main__":
+    print(CALLING_CARD)
     print(check_cookie_consent(cookies_accepted=True))
 

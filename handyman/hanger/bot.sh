@@ -10,6 +10,9 @@ dirs = {
     "nerd-bot": Path("https://github.com/PMR-Pubclications/AudioVideoEngine-CPP/blob/main/nerd_bot.py"),
     "thequartermaster": Path("https://github.com/PMR-Pubclications/Navigator/tree/main/quartermaster"),
 }
+
+"assistant": Path("https://github.com/PMR-Pubclications/Navigator/tree/main/quartermaster"),
+}
 for name, p in dirs.items():
     print(name, sha256_tree(p))
 '

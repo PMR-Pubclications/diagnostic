@@ -3,7 +3,7 @@ from pathlib import Path
 from sync_handyman_hanger import sha256_tree
 
 dirs = {
-    "engineer": Path("/path/to/engineer"),
+    "engineer": Path("https://github.com/PMR-Pubclications/Trust-Main/blob/main/engineering_bot.py"),
     "warden": Path("/path/to/warden"),
     "handyman": Path("/path/to/handyman"),
     "assistant-librarian": Path("/path/to/assistant-librarian"),

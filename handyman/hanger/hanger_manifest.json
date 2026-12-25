@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "repository": "PMR-Pubclications/diagnostic",
+  "hanger_path": "handyman/hanger",
+  "bots": [
+    {
+      "bot": "engineer",
+      "hanger_dir": "handyman/hanger/engineer",
+      "source_dir": "handyman/hanger/engineer/source",
+      "receipt_file": "handyman/hanger/engineer/receipt.json",
+      "sha256": "REPLACE_WITH_ENGINEER_TREE_SHA256",
+      "role": "build-and-maintenance",
+      "required": true
+    },
+    {
+      "bot": "warden",
+      "hanger_dir": "handyman/hanger/warden",
+      "source_dir": "handyman/hanger/warden/source",
+      "receipt_file": "handyman/hanger/warden/receipt.json",
+      "sha256": "REPLACE_WITH_WARDEN_TREE_SHA256",
+      "role": "policy-and-containment",
+      "required": true
+    },
+    {
+      "bot": "handyman",
+      "hanger_dir": "handyman/hanger/handyman",
+      "source_dir": "handyman/hanger/handyman/source",
+      "receipt_file": "handyman/hanger/handyman/receipt.json",
+      "sha256": "REPLACE_WITH_HANDYMAN_TREE_SHA256",
+      "role": "quarantine-and-clone bot acts as the firewall and makes repairs.",
+      "required": true
+    },
+    {
+      "bot": "assistant",
+      "hanger_dir": "handyman/hanger/assistant-librarian",
+      "source_dir": "handyman/hanger/assistant-librarian/source",
+      "receipt_file": "handyman/hanger/assistant-librarian/receipt.json",
+      "sha256": "REPLACE_WITH_ASSISTANT_TREE_SHA256",
+      "role": "The liaison between the other agents or bots",
+      "required": true
+    },
+    {
+      "bot": "nerd-bot",
+      "hanger_dir": "handyman/hanger/nerd-bot",
+      "source_dir": "handyman/hanger/nerd-bot/source",
+      "receipt_file": "handyman/hanger/nerd-bot/receipt.json",
+      "sha256": "REPLACE_WITH_NERD_BOT_TREE_SHA256",
+      "role": "diagnostics-and-analysis runs the Audio Video CPP Repository.",
+      "required": true
+    },
+    {
+      "bot": "thequartermaster",
+      "hanger_dir": "handyman/hanger/thequartermaster",
+      "source_dir": "handyman/hanger/thequartermaster/source",
+      "receipt_file": "handyman/hanger/thequartermaster/receipt.json",
+      "sha256": "REPLACE_WITH_THEQUARTERMASTER_TREE_SHA256",
+      "role": "resources-and-provisioning assigns vehicle control to the user.",
+      "required": true
+{
+"bot": "Librarian",
+      "hanger_dir": "handyman/hanger/Librarian",
+      "source_dir": "handyman/hanger/Librarian/source",
+      "receipt_file": "handyman/hanger/Librarian/receipt.json",
+      "sha256": "REPLACE_WITH_LIBRARIAN_TREE_SHA256",
+      "role": "resources-and-provisioning",
+      "required": true
+    }
+  ]
+}

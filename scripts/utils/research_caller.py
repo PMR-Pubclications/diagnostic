@@ -1,12 +1,3 @@
- * IMAGE_PATH embeds a full URL inside Path / ...:
-   Path(__file__).resolve().parent.parent / "assets" / "[https://raw.githubusercontent.com/PMR-Pubclications/diagnostic/main/asset/html/privacy.html](https://raw.githubusercontent.com/PMR-Pubclications/diagnostic/main/asset/html/privacy.html)"
-   On POSIX/Windows paths, Path treats https://... as a local path segment (and on Windows https: / // breaks path resolution), so path.exists() will fail with FileNotFoundError. A remote URL cannot be checked with Path.exists() or passed to open / os.startfile.
- * Duplicate if __name__ == "__main__": blocks: Both halves define __main__, so running the file prints CALLING_CARD and then immediately runs check_cookie_consent(cookies_accepted=True).
- * Unused fetch_stateless & cookie-jar mismatch: fetch_stateless isn't called anywhere, and build_calling_card_headers() manually sets a Cookie header alongside HTTPCookieProcessor, which can conflict with redirect/cookie handling.
- * Target is an HTML page, not an image: privacy.html is HTML, so open_image / check_cookie_consent naming is misleading if you actually want to open the URL in a browser.
-Minimal Fix (Local File vs. Remote URL)
- * If you want to open the remote URL directly in the browser (no local exists() check): pass the URL string to webbrowser.open(...).
- * If you want to open a local file after downloading it: fetch to a real local Path first, then open that file.
 import base64
 import os
 import platform
@@ -98,4 +89,3 @@ def check_cookie_consent(cookies_accepted: bool, target: str | Path = PRIVACY_UR
 if __name__ == "__main__":
     print(CALLING_CARD)
     print(check_cookie_consent(cookies_accepted=True))
-

@@ -1,0 +1,15 @@
+python -c '
+from pathlib import Path
+from sync_handyman_hanger import sha256_tree
+
+dirs = {
+    "engineer": Path("/path/to/engineer"),
+    "warden": Path("/path/to/warden"),
+    "handyman": Path("/path/to/handyman"),
+    "assistant-librarian": Path("/path/to/assistant-librarian"),
+    "nerd-bot": Path("/path/to/nerd-bot"),
+    "thequartermaster": Path("/path/to/thequartermaster"),
+}
+for name, p in dirs.items():
+    print(name, sha256_tree(p))
+'

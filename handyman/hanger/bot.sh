@@ -1,18 +1,31 @@
 python -c '
+import hashlib
 from pathlib import Path
 from sync_handyman_hanger import sha256_tree
 
-dirs = {
-    "engineer": Path("https://github.com/PMR-Pubclications/Trust-Main/blob/main/engineering_bot.py"),
-    "warden": Path("https://github.com/PMR-Pubclications/Trust-Shell/tree/main/.warden"),
-    "handyman": Path("https://github.com/PMR-Pubclications/diagnostic/tree/main/handyman"),
-    "librarian": Path("https://github.com/PMR-Pubclications/Trust-Main/tree/main/research%2FLibrarian"),
-    "nerd-bot": Path("https://github.com/PMR-Pubclications/AudioVideoEngine-CPP/blob/main/nerd_bot.py"),
-    "thequartermaster": Path("https://github.com/PMR-Pubclications/Navigator/tree/main/quartermaster"),
+base = Path("/path/to/repos")
+targets = {
+    "engineer": base / "Trust-Main/engineering_bot.py",
+    "warden": base / "Trust-Shell/.warden",
+    "handyman": base / "diagnostic/handyman",
+    "librarian": base / "Trust-Main/research/Librarian",
+    "nerd-bot": base / "AudioVideoEngine-CPP/nerd_bot.py",
+    "thequartermaster": base / "Navigator/quartermaster",
+    "assistant": base / "AnnonOS/assistant",
 }
 
-"assistant": Path("https://github.com/PMR-Pubclications/AnnonOS/tree/main/assistant"),
-}
-for name, p in dirs.items():
-    print(name, sha256_tree(p))
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+for name, p in targets.items():
+    if not p.exists():
+        print(name, "MISSING:", p)
+    elif p.is_file():
+        print(name, sha256_file(p))
+    else:
+        print(name, sha256_tree(p))
 '

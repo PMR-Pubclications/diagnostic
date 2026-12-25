@@ -4,9 +4,9 @@ from sync_handyman_hanger import sha256_tree
 
 dirs = {
     "engineer": Path("https://github.com/PMR-Pubclications/Trust-Main/blob/main/engineering_bot.py"),
-    "warden": Path("/path/to/warden"),
+    "warden": Path("https://github.com/PMR-Pubclications/Trust-Shell/tree/main/.warden"),
     "handyman": Path("/path/to/handyman"),
-    "assistant-librarian": Path("/path/to/assistant-librarian"),
+    "librarian": Path("/path/to/assistant-librarian"),
     "nerd-bot": Path("/path/to/nerd-bot"),
     "thequartermaster": Path("/path/to/thequartermaster"),
 }

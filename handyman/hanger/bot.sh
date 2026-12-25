@@ -9,7 +9,7 @@ targets = {
     "warden": base / "Trust-Shell/.warden",
     "handyman": base / "diagnostic/handyman",
     "librarian": base / "Trust-Main/research/Librarian",
-    "nerd-bot": base / "AudioVideoEngine-CPP/nerd_bot.py",
+    "nerd-bot": base / "AudioVideoEngine-CPP/nerdBot",
     "thequartermaster": base / "Navigator/quartermaster",
     "assistant": base / "AnnonOS/assistant",
 }

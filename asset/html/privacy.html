@@ -36,7 +36,6 @@
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
     }
 
-    /* Replace the src below with your saved image path */
     .poster-frame img {
       width: 100%;
       height: 100%;
@@ -44,7 +43,6 @@
       display: block;
     }
 
-    /* Top heading: 24pt block letters with flame outline */
     .flame-title {
       position: absolute;
       top: 22px;
@@ -54,9 +52,11 @@
       text-align: center;
       font-size: 24pt;
       font-weight: 900;
+      line-height: 1.15;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: #fff6d6;
+      paint-order: stroke fill;
       -webkit-text-stroke: 1.5px #ff4500;
       text-shadow:
         0 -2px 4px #fff2a8,
@@ -65,6 +65,7 @@
         0 -14px 26px #cc1100,
         0 2px 6px rgba(0, 0, 0, 0.9);
       z-index: 2;
+      pointer-events: none;
       animation: flicker 1.6s infinite alternate ease-in-out;
     }
 
@@ -92,8 +93,26 @@
   <div class="poster-frame">
     <h1 class="flame-title">PRIVACY IS SACRED</h1>
 
-    <!-- Drop your image file into the same folder and update the filename if needed -->
-    <img src="https://github.com/PMR-Pubclications/diagnostic/blob/main/asset%2Fimage%2Fprivacy1.gif" alt="Privacy is Sacred" />
+    <img
+      id="privacy-img"
+      src="https://raw.githubusercontent.com/PMR-Pubclications/diagnostic/main/asset/image/privacy1.gif"
+      data-default-src="https://raw.githubusercontent.com/PMR-Pubclications/diagnostic/main/asset/image/privacy1.gif"
+      data-hover-src="https://raw.githubusercontent.com/PMR-Pubclications/diagnostic/main/asset/image/privacy2.gif"
+      alt="Privacy is Sacred"
+    />
   </div>
+
+  <script>
+    const img = document.getElementById("privacy-img");
+    let revertTimer = null;
+
+    img.addEventListener("mouseenter", () => {
+      clearTimeout(revertTimer);
+      img.src = img.dataset.hoverSrc;
+      revertTimer = setTimeout(() => {
+        img.src = img.dataset.defaultSrc;
+      }, 1000);
+    });
+  </script>
 </body>
 </html>

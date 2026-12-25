@@ -11,7 +11,7 @@ dirs = {
     "thequartermaster": Path("https://github.com/PMR-Pubclications/Navigator/tree/main/quartermaster"),
 }
 
-"assistant": Path("https://github.com/PMR-Pubclications/Navigator/tree/main/quartermaster"),
+"assistant": Path("https://github.com/PMR-Pubclications/AnnonOS/tree/main/assistant"),
 }
 for name, p in dirs.items():
     print(name, sha256_tree(p))

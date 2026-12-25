@@ -122,3 +122,52 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+def sync_hanger(
+    repo_roots: list[Path],
+    diagnostic_repo: Path,
+    manifest_path: Path | None,
+    execute: bool,
+) -> None:
+    hanger = resolve_hanger_dir(diagnostic_repo)
+    allowlist = load_allowlist(manifest_path)
+    candidates = discover_bot_dirs(repo_roots, DEFAULT_BOT_NAMES)
+
+    if execute:
+        hanger.mkdir(parents=True, exist_ok=True)
+
+    receipts: list[dict[str, str]] = []
+    for src_dir, bot_key in candidates:
+        digest = sha256_tree(src_dir)
+        expected = allowlist.get(bot_key)
+        if expected and digest != expected:
+            print(f"[SKIP/CONTAMINATED] {bot_key} at {src_dir} (digest mismatch)")
+            continue
+
+        bot_dir = ensure_bot_hanger_dir(hanger, bot_key, dry_run=not execute)
+        dest_source = bot_dir / "source"
+
+        if not execute:
+            print(f"[DRY-RUN] Would stage {src_dir} -> {dest_source} (sha256={digest[:12]}...)")
+            continue
+
+        stage_source = bot_dir / f".stage_source_{int(time.time())}"
+        shutil.copytree(src_dir, stage_source, symlinks=False)
+        if dest_source.exists():
+            shutil.rmtree(dest_source)
+        stage_source.rename(dest_source)
+
+        receipt = {
+            "bot": bot_key,
+            "source_repo": str(src_dir),
+            "sha256": digest,
+            "verified_against_allowlist": bool(expected),
+        }
+        (bot_dir / "receipt.json").write_text(json.dumps(receipt, indent=2), encoding="utf-8")
+        receipts.append(receipt)
+        print(f"[STAGED] {bot_key} -> {dest_source} (sha256={digest[:12]}...)")
+
+    if execute and receipts:
+        manifest_out = hanger / "hanger_manifest.json"
+        manifest_out.write_text(json.dumps(receipts, indent=2), encoding="utf-8")
+
